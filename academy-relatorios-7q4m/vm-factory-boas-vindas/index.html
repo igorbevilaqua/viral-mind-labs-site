@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boas-vindas · VM Factory · VM Labs</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23FBF8F1%22/%3E%3Cpath d=%22M 110 900 L 110 487 L 126 471 L 289 471 L 315.45 483.12 L 500 697.20 L 695 295 L 890 120 L 890 900 L 695 900 L 695 666.29 L 688.02 664.69 L 543.57 962.63 L 526.14 964.91 L 315.45 720.51 L 305 724.39 L 305 900 Z%22 fill=%22%230B0B0A%22/%3E%3Cpath d=%22M 695 295 L 890 120 L 890 295 Z%22 fill=%22%23F2B441%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fontes.css">
+<style>
+:root{--bg:#FBF8F1;--grade:rgba(11,11,10,.06);--txt:#0B0B0A;--txt2:#2E2C28;--mut:#55524C;--line:#D8D2C4;--card:#FFFFFF;--track:#EFEAE0;
+--a:#F2B441;--a-claro:#FCEBC6;--bom:#1A6E3E;--bom-claro:#E3F1E8;--mau:#B83A25;--mau-claro:#F8E3DE;
+--sans:'Archivo','Inter Tight','Inter',Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+--bar-h:48px;--side-w:236px}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9E4D8;color:var(--txt);font:500 16px/1.35 var(--sans)}
+/* ===== Dobra (16:9 fixa 1440x810) ===== */
+.slide{width:1440px;height:810px;position:relative;overflow:hidden;color:var(--txt);font:500 27px/1.35 var(--sans);
+background:linear-gradient(var(--grade) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--grade) 1px,transparent 1px) 0 0/60px 60px,var(--bg);
+box-shadow:inset 12px 0 0 var(--a);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide::before,.slide::after{content:"";position:absolute;left:12px;right:0;height:9px;pointer-events:none;
+background:repeating-linear-gradient(90deg,rgba(11,11,10,.32) 0 1px,transparent 1px 14px)}
+.slide::before{top:0}.slide::after{bottom:0}
+.slide p,.slide h1,.slide h2,.slide h3,.slide ul{margin:0}.slide ul{padding:0;list-style:none}
+.in{position:absolute;inset:64px 100px 92px 112px;display:flex;flex-direction:column;gap:30px}
+.slide h1,.slide h2,.slide h3{font-weight:800;font-stretch:72%;letter-spacing:-.01em;line-height:1}
+.slide h1{font-weight:900;font-size:124px;line-height:.95}
+.slide h2{font-size:76px}
+.slide h3{font-size:42px}
+.slide em{font-style:normal;color:var(--txt);background:linear-gradient(transparent 58%,var(--a) 58%,var(--a) 92%,transparent 92%);padding:0 .06em}
+.kick{font:500 22px/1.2 var(--mono);color:var(--mut);letter-spacing:.02em}
+.lead{font-size:34px;font-weight:600;color:var(--txt2);line-height:1.25;max-width:34ch}
+.mut{color:var(--mut)}
+.blk{position:relative}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 30px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.dest{border-color:var(--txt);background:var(--a-claro)}
+.card h3{font-size:38px}
+.card p{font-size:25px;color:var(--txt2);line-height:1.3}
+.nump{flex:none;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:900 24px/1 var(--sans);color:var(--txt);background:var(--a)}
+.chip{display:inline-block;font:700 22px/1.1 var(--mono);padding:7px 14px;border-radius:12px;border:2px solid var(--txt);background:var(--a-claro);white-space:nowrap;align-self:flex-start}
+.chip.vaz{background:transparent;border-color:var(--line);color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.g4 .card{padding:24px 24px}.g4 .card h3{font-size:34px}.g4 .card p{font-size:23px}
+.big{font:900 260px/.82 var(--sans);font-stretch:72%;letter-spacing:-.02em}
+.big small{display:block;font-size:56px;font-weight:800;line-height:1;margin-top:14px;letter-spacing:0}
+.row{display:flex;gap:48px;align-items:center}
+.rod{position:absolute;left:112px;right:100px;bottom:28px;display:flex;justify-content:space-between;align-items:center;font:500 20px/1 var(--mono);color:var(--mut);pointer-events:none}
+.rod .marca{display:inline-flex;align-items:center;gap:14px}
+.vml-lockup{display:block;height:26px;width:122px}
+.pg::after{content:counter(dobra,decimal-leading-zero)}
+#stage,#side{counter-reset:dobra}.slide{counter-increment:dobra}
+/* placeholders visíveis para o sócio completar */
+.ph{background:#FFE58A;outline:2px dashed var(--mau);outline-offset:1px;color:#6B2410;border-radius:6px;padding:0 .2em;font-weight:700;font-family:var(--mono);font-size:.82em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* capa */
+.capa .in{flex-direction:row;align-items:center;gap:40px}
+.capa .txt{flex:1;display:flex;flex-direction:column;gap:30px}
+.capa .hero{width:520px;flex:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.lema{font:700 28px/1 var(--mono);color:var(--txt);display:inline-flex;align-items:center;gap:14px}
+.lema::before{content:"";width:40px;height:4px;background:var(--a)}
+/* calendário */
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;flex:1}
+.cal .card{padding:22px 22px;gap:10px}
+.cal h3{font-size:36px;border-bottom:3px solid var(--a);padding-bottom:10px}
+.cal li{font-size:21px;line-height:1.25;display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid var(--track)}
+.cal li:last-child{border-bottom:0}
+.cal li b{font:700 19px/1.2 var(--mono);color:var(--mut)}
+.cal li.off{color:var(--mut)}
+/* sessões com data grande */
+.ses .card{gap:10px}
+.ses .dt{font:900 64px/.9 var(--sans);font-stretch:72%}
+.ses .nm{font:700 20px/1.2 var(--mono);color:var(--mut)}
+.nota{font-size:24px;color:var(--mut);display:flex;gap:12px;align-items:center}
+.nota::before{content:"";width:6px;align-self:stretch;background:var(--a);border-radius:3px}
+/* checklist */
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.chk li{display:flex;gap:18px;align-items:flex-start;font-size:25px;line-height:1.3;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.chk li::before{content:"";flex:none;width:30px;height:30px;border:3px solid var(--txt);border-radius:7px;margin-top:2px;background:#fff}
+.chk li b{font-weight:800}
+/* combinados */
+.regras{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.regras li{font-size:25px;line-height:1.3;padding:16px 0 16px 26px;border-left:5px solid var(--a)}
+/* antes e depois */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:stretch}
+.vs .x{align-self:center;font:900 90px/1 var(--sans);font-stretch:72%;color:var(--a)}
+.vs .card .dt{font:700 22px/1.2 var(--mono);color:var(--mut)}
+.vs .card h3{font-size:64px}
+.med{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.med li{font-size:25px;display:flex;gap:12px;align-items:center}
+.med li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a);flex:none}
+/* fechamento */
+.fecho .in{align-items:center;justify-content:center;text-align:center;gap:36px}
+.fecho .simb{width:120px;height:120px}
+.fecho .lock-big{width:300px;height:90px}
+/* ===== Editor (nunca entra no PDF) ===== */
+.chrome{font:500 14px/1.2 var(--sans)}
+#bar{position:fixed;top:0;left:0;right:0;height:var(--bar-h);z-index:50;display:flex;align-items:center;gap:5px;padding:0 12px;background:#0B0B0A;color:#FBF8F1;overflow-x:auto;white-space:nowrap}
+#bar .t{font:700 14px/1 var(--mono);color:var(--a);margin-right:8px}
+#bar button,#bar label.btn{font:600 12px/1 var(--sans);color:#FBF8F1;background:#22211E;border:1px solid #3A3833;border-radius:8px;padding:7px 8px;cursor:pointer;flex:none}
+#bar button:hover,#bar label.btn:hover{background:#34322D}
+#bar button.pri{background:var(--a);color:#0B0B0A;border-color:var(--a);font-weight:800}
+#bar button.on{outline:2px solid var(--a)}
+#bar .sep{width:1px;height:24px;background:#3A3833;margin:0 4px}
+#bar #status{font:500 12px/1 var(--mono);color:#A8A398;margin-left:auto;padding-left:10px}
+#bar #pend{background:#5A2A12;border-color:#B83A25}
+#side{position:fixed;top:var(--bar-h);left:0;bottom:0;width:var(--side-w);z-index:40;overflow-y:auto;background:#F3EEE2;border-right:1px solid var(--line);padding:10px 10px 40px}
+#side .it{position:relative;margin:0 0 10px;padding:6px;border-radius:10px;border:2px solid transparent;cursor:grab;background:#fff}
+#side .it.cur{border-color:var(--a)}
+#side .it.over{border-color:#0B0B0A;border-style:dashed}
+#side .mini{width:200px;height:112.5px;overflow:hidden;position:relative;pointer-events:none;border-radius:4px}
+#side .mini .slide{transform:scale(.13889);transform-origin:0 0;position:absolute;top:0;left:0}
+#side .lb{display:flex;align-items:center;gap:4px;margin-top:5px;font:600 12px/1 var(--mono);color:var(--mut)}
+#side .lb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side .lb button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 6px;font:700 12px/1 var(--mono);cursor:pointer;color:var(--txt)}
+#main{position:fixed;top:var(--bar-h);left:var(--side-w);right:0;bottom:0;overflow:auto;padding:28px 20px 80px}
+#stage{display:flex;flex-direction:column;align-items:center;gap:28px}
+.frame{position:relative;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08)}
+.frame>.slide{position:absolute;top:0;left:0;transform-origin:0 0}
+.frame.cur{outline:3px solid var(--a);outline-offset:4px}
+body.edit [contenteditable]{cursor:text;outline:none}
+body.edit [contenteditable]:hover{box-shadow:0 0 0 2px rgba(242,180,65,.55);border-radius:4px}
+body.edit [contenteditable]:focus{box-shadow:0 0 0 2px var(--a);border-radius:4px}
+.ui.grip{position:absolute;top:-14px;left:-14px;z-index:20;display:none;gap:4px}
+body.edit .blk:hover>.ui.grip,body.edit .blk.dragging>.ui.grip{display:flex}
+.ui.grip span{width:30px;height:30px;border-radius:8px;background:#0B0B0A;color:var(--a);display:flex;align-items:center;justify-content:center;font:700 18px/1 var(--mono);cursor:grab;user-select:none}
+.ui.grip span.x{color:#fff;background:var(--mau);cursor:pointer}
+.blk.dragging{opacity:.9;z-index:30}
+.free{position:absolute;left:420px;top:330px;min-width:420px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 24px;font-size:27px;z-index:5}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0B0B0A;color:#FBF8F1;padding:10px 16px;border-radius:10px;font:600 14px/1.2 var(--sans);z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+body.view #side{display:none}body.view #main{left:0}
+/* ===== PDF: uma dobra por página 16:9, sem editor ===== */
+@page{size:1440px 810px;margin:0}
+@media print{
+ html,body{background:none!important;width:1440px}
+ .chrome,.ui,#bar,#side,#toast{display:none!important}
+ #main{position:static!important;overflow:visible!important;padding:0!important}
+ #stage{display:block!important;gap:0!important}
+ .frame{width:1440px!important;height:810px!important;margin:0!important;box-shadow:none!important;outline:none!important;break-after:page;page-break-after:always;overflow:hidden}
+ .frame:last-child{break-after:auto;page-break-after:auto}
+ .frame>.slide{transform:none!important}
+ [contenteditable]{box-shadow:none!important}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="vml-lockup" viewBox="0 0 2662 800"><g id="symbol" transform="translate(97.5081 91.8271) scale(0.56810785)"> <path d="M 110 900 L 110 487 L 126 471 L 289 471 L 315.45 483.12 L 500 697.20 L 695 295 L 890 120 L 890 900 L 695 900 L 695 666.29 L 688.02 664.69 L 543.57 962.63 L 526.14 964.91 L 315.45 720.51 L 305 724.39 L 305 900 Z" fill="#0B0B0A"/> <path d="M 695 295 L 890 120 L 890 295 Z" fill="#F2B441"/> </g> <g id="wordmark" fill="#0B0B0A"> <path d="M815.1011197287286 600.0 747.1241197287286 200.27200000000005H859.2571197287286L881.9161197287286 404.203Q883.0781197287286 414.661 884.2401197287286 429.18600000000004Q885.4021197287286 443.711 886.5641197287287 457.94550000000004Q887.7261197287286 472.18 888.3071197287286 483.219H893.5361197287286Q894.6981197287286 472.18 895.5696197287286 457.94550000000004Q896.4411197287286 443.711 897.6031197287286 429.18600000000004Q898.7651197287286 414.661 899.9271197287286 404.203L922.5861197287286 200.27200000000005H1031.8141197287287L963.8371197287286 600.0Z"/> <path d="M1055.0516197287286 600.0V200.27200000000005H1201.4636197287286L1222.9606197287285 341.45500000000004Q1224.7036197287287 353.07500000000005 1227.0276197287285 369.92400000000004Q1229.3516197287286 386.773 1231.9661197287287 403.9125Q1234.5806197287286 421.052 1236.3236197287285 434.415H1242.1336197287285Q1243.8766197287287 423.376 1246.2006197287287 407.108Q1248.5246197287286 390.84000000000003 1250.8486197287284 373.70050000000003Q1253.1726197287285 356.56100000000004 1254.9156197287286 342.036L1275.2506197287287 200.27200000000005H1418.1766197287286V600.0H1317.6636197287285V484.962Q1317.6636197287285 453.588 1318.8256197287285 427.443Q1319.9876197287285 401.298 1321.1496197287286 382.4155Q1322.3116197287286 363.533 1322.3116197287286 355.399H1317.0826197287286Q1315.9206197287285 362.371 1314.1776197287286 371.9575Q1312.4346197287286 381.544 1310.9821197287285 390.259Q1309.5296197287284 398.97400000000005 1308.3676197287286 404.784L1276.9936197287286 600.0H1196.2346197287286L1164.8606197287286 404.784Q1164.2796197287287 398.97400000000005 1162.5366197287285 390.259Q1160.7936197287286 381.544 1159.3411197287287 371.9575Q1157.8886197287286 362.371 1156.7266197287286 355.399H1151.4976197287285Q1152.6596197287286 369.924 1153.5311197287285 391.7115Q1154.4026197287285 413.499 1154.9836197287286 437.901Q1155.5646197287285 462.303 1155.5646197287285 484.962V600.0Z"/> <path d="M1528.5672447287286 600.0V200.27200000000005H1634.8902447287287V508.202H1750.5092447287286V600.0Z"/> <path d="M1838.8136197287286 606.972Q1821.3836197287287 606.972 1808.3111197287285 601.4525Q1795.2386197287285 595.933 1786.2331197287285 585.1845000000001Q1777.2276197287285 574.436 1772.5796197287286 558.168Q1767.9316197287285 541.9 1767.9316197287285 520.984Q1767.9316197287285 496.001 1775.7751197287284 475.9565Q1783.6186197287286 455.91200000000003 1799.5961197287286 441.968Q1815.5736197287285 428.024 1839.3946197287287 420.7615Q1863.2156197287286 413.499 1895.1706197287285 413.499V386.192Q1895.1706197287285 378.639 1894.0086197287287 373.70050000000003Q1892.8466197287287 368.76200000000006 1889.9416197287287 366.14750000000004Q1887.0366197287285 363.533 1881.2266197287286 363.533Q1875.4166197287286 363.533 1871.9306197287287 366.14750000000004Q1868.4446197287286 368.76200000000006 1866.9921197287285 373.41Q1865.5396197287287 378.058 1865.5396197287287 383.86800000000005V389.678H1778.3896197287286Q1777.8086197287287 387.35400000000004 1777.8086197287287 385.32050000000004Q1777.8086197287287 383.28700000000003 1777.8086197287287 380.963Q1777.8086197287287 351.332 1790.0096197287285 330.1255Q1802.2106197287285 308.91900000000004 1826.3221197287285 297.58950000000004Q1850.4336197287287 286.26000000000005 1885.8746197287287 286.26000000000005Q1912.0196197287287 286.26000000000005 1935.8406197287286 293.81300000000005Q1959.6616197287285 301.36600000000004 1974.4771197287287 321.701Q1989.2926197287286 342.036 1989.2926197287286 379.80100000000004V512.269Q1989.2926197287286 519.822 1993.0691197287288 524.7605Q1996.8456197287287 529.699 2006.1416197287285 529.699H2013.6946197287286V595.352Q2002.0746197287285 601.162 1988.1306197287286 604.067Q1974.1866197287286 606.972 1960.2426197287286 606.972Q1945.1366197287286 606.972 1933.5166197287285 602.6144999999999Q1921.8966197287286 598.257 1914.6341197287286 590.704Q1907.3716197287285 583.151 1905.0476197287285 572.112H1902.7236197287286Q1897.4946197287286 581.408 1889.3606197287286 589.2515000000001Q1881.2266197287286 597.095 1869.0256197287285 602.0335Q1856.8246197287285 606.972 1838.8136197287286 606.972ZM1879.4836197287286 529.699Q1884.7126197287287 529.699 1887.9081197287287 526.794Q1891.1036197287285 523.889 1892.5561197287286 519.241Q1894.0086197287287 514.593 1894.5896197287286 508.49249999999995Q1895.1706197287285 502.392 1895.1706197287285 496.001V466.37Q1880.6456197287287 466.37 1874.2546197287286 471.3085Q1867.8636197287285 476.247 1866.4111197287284 484.67150000000004Q1864.9586197287285 493.096 1864.9586197287285 503.554Q1864.9586197287285 511.10699999999997 1866.4111197287284 517.2075Q1867.8636197287285 523.308 1871.0591197287285 526.5035Q1874.2546197287286 529.699 1879.4836197287286 529.699Z"/> <path d="M2181.6112447287287 606.972Q2155.4662447287287 606.972 2141.5222447287288 595.0615Q2127.578244728729 583.151 2119.444244728729 565.721H2116.5392447287286L2111.310244728729 600.0H2032.8752447287286V178.77500000000003H2127.578244728729V327.511H2130.4832447287286Q2134.5502447287286 315.891 2141.5222447287288 306.595Q2148.4942447287285 297.29900000000004 2159.5332447287283 291.77950000000004Q2170.5722447287285 286.26000000000005 2186.8402447287285 286.26000000000005Q2213.5662447287286 286.26000000000005 2228.9627447287285 302.81850000000003Q2244.3592447287288 319.377 2251.040744728729 353.9465Q2257.7222447287286 388.516 2257.7222447287286 441.968Q2257.7222447287286 496.001 2250.750244728729 532.8945Q2243.7782447287286 569.788 2227.2197447287285 588.38Q2210.6612447287284 606.972 2181.6112447287287 606.972ZM2143.2652447287287 522.727Q2149.656244728729 522.727 2153.4327447287287 518.3695Q2157.2092447287287 514.012 2158.9522447287286 504.42549999999994Q2160.6952447287285 494.839 2160.6952447287285 479.15200000000004V420.471Q2160.6952447287285 404.203 2158.9522447287286 394.907Q2157.2092447287287 385.611 2153.4327447287287 381.25350000000003Q2149.656244728729 376.896 2143.2652447287287 376.896Q2138.0362447287284 376.896 2134.8407447287286 379.22Q2131.645244728729 381.544 2129.902244728729 386.773Q2128.1592447287285 392.002 2127.5782447287284 400.13599999999997Q2126.9972447287287 408.27 2126.9972447287287 420.471V479.15200000000004Q2126.9972447287287 494.839 2128.1592447287285 504.42549999999994Q2129.3212447287287 514.012 2132.8072447287286 518.3695Q2136.2932447287285 522.727 2143.2652447287287 522.727Z"/> <path d="M2382.6378697287287 606.972Q2351.8448697287286 606.972 2332.0908697287286 600.2905000000001Q2312.3368697287287 593.609 2301.297869728729 581.6985Q2290.2588697287288 569.788 2285.9013697287287 553.52Q2281.5438697287286 537.252 2281.5438697287286 518.079Q2281.5438697287286 515.755 2281.8343697287287 510.526Q2282.1248697287288 505.297 2282.7058697287284 500.068H2364.6268697287287Q2364.0458697287286 505.878 2364.0458697287286 508.783Q2364.0458697287286 511.688 2364.0458697287286 515.174Q2364.0458697287286 521.565 2365.498369728729 526.7940000000001Q2366.950869728729 532.023 2371.017869728729 534.928Q2375.084869728729 537.833 2382.6378697287287 537.833Q2387.8668697287285 537.833 2391.3528697287284 535.7995Q2394.8388697287287 533.766 2396.5818697287286 529.1179999999999Q2398.3248697287286 524.47 2398.3248697287286 518.079Q2398.3248697287286 505.297 2390.1908697287286 498.0345Q2382.0568697287285 490.772 2368.984369728729 485.83349999999996Q2355.9118697287286 480.895 2341.3868697287285 475.08500000000004Q2330.3478697287287 470.437 2319.8898697287286 463.7555Q2309.4318697287285 457.074 2301.0073697287285 446.616Q2292.5828697287284 436.158 2287.6443697287286 420.471Q2282.7058697287284 404.784 2282.7058697287284 382.125Q2282.7058697287284 355.98 2290.8398697287284 337.96900000000005Q2298.9738697287285 319.958 2313.2083697287285 308.338Q2327.4428697287285 296.718 2346.0348697287286 291.48900000000003Q2364.6268697287287 286.26000000000005 2384.9618697287287 286.26000000000005Q2405.8778697287285 286.26000000000005 2423.5983697287284 291.1985Q2441.3188697287287 296.137 2454.391369728729 306.014Q2467.4638697287287 315.891 2474.435869728729 330.41600000000005Q2481.4078697287287 344.94100000000003 2481.4078697287287 364.11400000000003Q2481.4078697287287 368.76200000000006 2481.1173697287286 374.572Q2480.8268697287285 380.382 2480.2458697287284 385.03H2398.3248697287286V375.153Q2398.3248697287286 368.18100000000004 2396.8723697287287 363.8235Q2395.4198697287284 359.466 2391.9338697287285 357.4325Q2388.4478697287286 355.399 2382.6378697287287 355.399Q2379.151869728729 355.399 2376.5373697287287 356.2705Q2373.9228697287285 357.14200000000005 2372.1798697287286 359.466Q2370.4368697287287 361.79 2369.274869728729 364.9855Q2368.1128697287286 368.18100000000004 2368.1128697287286 372.829Q2368.1128697287286 382.706 2375.9563697287285 389.097Q2383.7998697287285 395.488 2396.5818697287286 399.8455Q2409.363869728729 404.203 2423.8888697287284 410.01300000000003Q2435.5088697287288 414.661 2447.4193697287287 421.052Q2459.3298697287287 427.443 2468.9163697287286 437.32Q2478.5028697287285 447.197 2484.3128697287284 462.0125Q2490.122869728729 476.828 2490.122869728729 497.744Q2490.122869728729 526.794 2482.279369728729 547.4195Q2474.4358697287284 568.045 2460.2013697287284 581.4079999999999Q2445.9668697287284 594.771 2426.2128697287285 600.8715Q2406.4588697287286 606.972 2382.6378697287287 606.972Z"/> </g></symbol></defs></svg>
+<div id="bar" class="chrome" role="toolbar" aria-label="Editor">
+ <span class="t">VMF</span>
+ <button id="bUndo" title="Desfazer (Ctrl+Z)">↶ Desfazer</button>
+ <button id="bRedo" title="Refazer (Ctrl+Shift+Z)">↷ Refazer</button>
+ <span class="sep"></span>
+ <button id="bAdd" title="Adicionar dobra depois da atual">+ Dobra</button>
+ <button id="bDup" title="Duplicar a dobra atual">Duplicar</button>
+ <button id="bUp" title="Subir a dobra atual">↑</button>
+ <button id="bDown" title="Descer a dobra atual">↓</button>
+ <button id="bDel" title="Remover a dobra atual">Remover dobra</button>
+ <button id="bText" title="Adicionar bloco de texto na dobra atual">+ Texto</button>
+ <span class="sep"></span>
+ <button id="bSave" title="Baixar a versão editada (.json)">Salvar .json</button>
+ <label class="btn" title="Abrir uma versão .json">Abrir .json<input id="fImport" type="file" accept=".json,application/json" hidden></label>
+ <button id="bPrint" class="pri" title="Uma dobra por página 16:9. Na janela, escolha Salvar como PDF">Exportar PDF</button>
+ <span class="sep"></span>
+ <button id="pend" title="Ir para o próximo [PREENCHER]">Pendências</button>
+ <button id="bMode" title="Alternar edição e visualização">Visualizar</button>
+ <button id="bReset" title="Voltar ao texto original">Restaurar original</button>
+ <span id="status">Edições salvas automaticamente neste navegador</span>
+</div>
+<aside id="side" class="chrome" aria-label="Dobras"><div id="sideList"></div></aside>
+<main id="main"><div id="stage"></div></main>
+<div id="toast" class="chrome" role="status"></div>
+<template id="tpl-rod"><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></template>
+<div id="orig" hidden>
+<section class="slide capa" data-id="capa"><div class="in">
+ <div class="txt blk">
+  <p class="kick">VM Factory · Turma 1</p>
+  <h1>Boas-vindas ao <em>VM Factory</em></h1>
+  <p class="lead">Transferência dos processos e tecnologia VM Labs. Tudo que você precisa para começar está aqui.</p>
+  <p class="lema">Conhecimento Liberta</p>
+ </div>
+ <div class="blk"><img class="hero" src="capa-cubo.webp" alt="VM Labs"></div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="boas-vindas"><div class="in" style="justify-content:center">
+ <div class="blk"><p class="kick">Boas-vindas</p></div>
+ <div class="blk"><h2>Isso não é curso.</h2></div>
+ <div class="blk"><p class="lead" style="max-width:40ch">É a transferência da nossa linha de produção para dentro da sua empresa. Nos próximos 90 dias, a gente instala a fábrica de virais da VM Labs na sua operação para ela rodar e evoluir sozinha.</p></div>
+ <div class="card dest blk" style="max-width:980px"><p>Este material é o seu mapa: o que você recebeu, as datas, como funciona cada sessão e o que fazer agora.</p></div>
+ <div class="blk"><p class="mut">Time VM Labs · <span class="ph">[PREENCHER: mensagem ou assinatura dos sócios, se quiser]</span></p></div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="o-que-e"><div class="in">
+ <div class="blk"><p class="kick">O que é o VM Factory</p></div>
+ <div class="row" style="flex:1;gap:72px">
+  <div class="big blk">90<small>dias</small></div>
+  <div class="blk" style="display:flex;flex-direction:column;gap:30px;flex:1">
+   <h2 style="font-size:64px">A fábrica de virais da VM Labs <em>dentro da sua empresa</em></h2>
+   <p class="lead" style="max-width:36ch">Em 90 dias, instalamos o nosso processo na sua operação para ela rodar e evoluir sozinha.</p>
+   <div style="display:flex;gap:14px;flex-wrap:wrap"><span class="chip">Com você sozinho</span><span class="chip">Com 1 social media</span><span class="chip">Com equipe</span></div>
+  </div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="conquistas"><div class="in">
+ <div class="blk"><p class="kick">O que você vai conquistar</p><h2 style="margin-top:14px">Em 90 dias, sua operação <em>anda sozinha</em></h2></div>
+ <div class="g4" style="flex:1;align-content:center">
+  <div class="card blk"><span class="nump">01</span><h3>Processo e ciclo</h3><p>Uma operação com arquitetura, equipamentos e rotina definidos desde a primeira sessão.</p></div>
+  <div class="card blk"><span class="nump">02</span><h3>Roteiro e edição no padrão VM</h3><p>Hooks validados, storytelling, ritmo e retenção visual de 2027.</p></div>
+  <div class="card blk"><span class="nump">03</span><h3>Máquina de multiplicação</h3><p>Métricas, hipóteses e plano quinzenal para repetir o que deu certo.</p></div>
+  <div class="card dest blk"><span class="nump">04</span><h3>Autonomia certificada</h3><p>Certificação Prática e plano do próximo trimestre em 16/03.</p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="nucleo"><div class="in">
+ <div class="blk"><p class="kick">Tudo que você recebeu · O coração do VM Factory</p></div>
+ <div class="row" style="flex:1;gap:72px">
+  <div class="big blk">8<small>Sessões de<br>Implantação</small></div>
+  <div class="blk" style="display:flex;flex-direction:column;gap:24px;flex:1">
+   <p class="lead" style="max-width:none">Às terças, de 05/01 a 16/03/2027.</p>
+   <div class="card"><span class="chip">4 de Montagem · semanais em janeiro</span><p>Operação, modelagens, roteiro e edição. A base do método VM instalada na sua empresa.</p></div>
+   <div class="card"><span class="chip">4 de Revisão Prática · quinzenais em fev e mar</span><p>Seus vídeos reais corrigidos, leitura dos dados e multiplicação do que deu certo.</p></div>
+  </div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="individual"><div class="in">
+ <div class="blk"><p class="kick">Tudo que você recebeu · Acompanhamento individual</p><h2 style="margin-top:14px">Você <em>não fica sozinho</em></h2></div>
+ <div class="g3" style="flex:1;align-content:center">
+  <div class="card blk"><span class="chip">Até 7 dias após a compra</span><h3>Plano de Implantação Individual</h3><p>10 temas, 10 hooks adaptados ao seu perfil e o calendário das 4 primeiras semanas.</p></div>
+  <div class="card blk"><span class="chip">Dezembro, antes do Natal</span><h3>Sessão Individual 1</h3><p>Ao vivo com o estrategista VM. Registro do seu Marco Zero.</p><p><span class="ph">[PREENCHER: como agendar a data e o horário]</span></p></div>
+  <div class="card blk"><span class="chip">Entre 02/02 e 13/02</span><h3>Sessão Individual 2</h3><p>Ao vivo com o estrategista: temas, performance de câmera e modelagens.</p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="bonus-aprender"><div class="in">
+ <div class="blk"><p class="kick">Tudo que você recebeu · Bônus</p><h2 style="margin-top:14px">Para <em>aprender e treinar</em></h2></div>
+ <div class="g4" style="flex:1;align-content:center">
+  <div class="card blk"><span class="chip">Libera em 05/01</span><h3>Formação de Roteirista Viral</h3><p>8 aulas gravadas para formar quem escreve os roteiros da sua operação.</p></div>
+  <div class="card blk"><span class="chip">Até 3 acessos</span><h3>Licença de Uso Interno</h3><p>Sessões e manuais ficam gravados para a empresa. Se alguém sair ou você contratar, treina a próxima pessoa sem pagar de novo.</p></div>
+  <div class="card blk"><span class="chip vaz"><span class="ph">[PREENCHER: data]</span></span><h3>Autópsia Ultraviral</h3><p>15 ultravirais dissecados: gancho, estrutura, virada e lógica de cada um.</p></div>
+  <div class="card blk"><span class="chip">Dezembro</span><h3>Playbook de Hooks</h3><p>A base de treino dos roteiristas VM, com ranking, taxa de acerto e exemplos.</p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="bonus-operar"><div class="in">
+ <div class="blk"><p class="kick">Tudo que você recebeu · Bônus</p><h2 style="margin-top:14px">Para <em>contratar e operar</em></h2></div>
+ <div class="g3" style="flex:1;align-content:center">
+  <div class="card blk"><span class="chip">Dezembro</span><h3>Kit de Recrutamento e Blindagem Criativa</h3><p>Vaga de roteirista e editor, faixa salarial, teste prático com gabarito, checklist semanal, templates operacionais e contrato de propriedade intelectual.</p></div>
+  <div class="card dest blk"><span class="chip">Janeiro · 3 meses grátis</span><h3>Oráculo VM Lite</h3><p>O sistema da VM para a sua operação: login, cadastro de roteiro com link, planilha semanal e chat.</p><p><span class="ph">[PREENCHER: data de liberação e condição após os 3 meses]</span></p></div>
+  <div class="card blk"><span class="chip">Janeiro, com o Oráculo</span><h3>Cofre de Ultravirais</h3><p>100 virais, o combustível do Oráculo. Consulta direto dentro do sistema.</p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="calendario"><div class="in" style="gap:24px">
+ <div class="blk"><p class="kick">Calendário</p><h2 style="margin-top:12px">Seus próximos <em>90 dias</em></h2></div>
+ <div class="cal">
+  <div class="card blk"><h3>Dezembro</h3><ul>
+   <li><b>Até 7 dias após a compra</b>Plano de Implantação Individual</li>
+   <li><b>Antes do Natal</b>Sessão Individual 1</li>
+   <li><b>Dezembro</b>Kit de Recrutamento e Playbook de Hooks</li></ul></div>
+  <div class="card blk"><h3>Janeiro</h3><ul>
+   <li><b>05/01</b>Sessão 01 e Formação de Roteirista</li>
+   <li><b>12/01</b>Sessão 02</li>
+   <li><b>19/01</b>Sessão 03</li>
+   <li><b>26/01</b>Sessão 04</li>
+   <li><b>Janeiro</b>Oráculo VM Lite e Cofre</li></ul></div>
+  <div class="card blk"><h3>Fevereiro</h3><ul>
+   <li><b>02/02</b>Sessão 05</li>
+   <li><b>02/02 a 13/02</b>Sessão Individual 2</li>
+   <li class="off"><b>09/02</b>Carnaval, sem sessão</li>
+   <li><b>16/02</b>Sessão 06</li></ul></div>
+  <div class="card dest blk"><h3>Março</h3><ul>
+   <li><b>02/03</b>Sessão 07</li>
+   <li><b>16/03</b>Sessão 08, Antes e Depois e Certificação Prática</li></ul></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="fase-1"><div class="in">
+ <div class="blk"><p class="kick">Fase 1 · 4 Sessões de Montagem · semanais em janeiro</p><h2 style="margin-top:14px">Montar a <em>sua fábrica</em></h2></div>
+ <div class="g4 ses" style="flex:1;align-content:center">
+  <div class="card blk"><span class="dt">05/01</span><span class="nm">Sessão 01</span><h3>Arquitetura da Operação</h3><p>Processo, ciclo, equipamentos e o formato da sua operação.</p></div>
+  <div class="card blk"><span class="dt">12/01</span><span class="nm">Sessão 02</span><h3>Radar de Modelagens e Timing</h3><p>Temas satélites, indícios de relevância, adaptação e pautas quentes.</p></div>
+  <div class="card blk"><span class="dt">19/01</span><span class="nm">Sessão 03</span><h3>Engenharia de Roteiros Virais</h3><p>Anatomia, formatos, hooks validados, storytelling, comandos e padrões campeões.</p></div>
+  <div class="card blk"><span class="dt">26/01</span><span class="nm">Sessão 04</span><h3>Padrão de Edição Viral 2027</h3><p>Formatos, ritmo, retenção visual e ferramentas atualizadas, com o John.</p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="fase-2"><div class="in">
+ <div class="blk"><p class="kick">Fase 2 · 4 Sessões de Revisão Prática · quinzenais em fevereiro e março</p><h2 style="margin-top:14px">Corrigir <em>no ar</em> e multiplicar</h2></div>
+ <div class="g4 ses" style="flex:1;align-content:center">
+  <div class="card blk"><span class="dt">02/02</span><span class="nm">Sessão 05</span><h3>Revisão Prática 1</h3><p>Análise ao vivo dos primeiros roteiros e cortes da sua operação.</p></div>
+  <div class="card blk"><span class="dt">16/02</span><span class="nm">Sessão 06</span><h3>Revisão Prática 2</h3><p>Leitura dos primeiros vídeos no ar e ajuste fino de retenção e timing.</p></div>
+  <div class="card blk"><span class="dt">02/03</span><span class="nm">Sessão 07</span><h3>Máquina de Multiplicação</h3><p>Métricas, hipóteses, plano quinzenal, cascateamento, reposts, reciclagens e trials.</p></div>
+  <div class="card dest blk"><span class="dt">16/03</span><span class="nm">Sessão 08</span><h3>Fechamento de 90 Dias</h3><p>Antes e Depois, Certificação Prática e plano autônomo do próximo trimestre.</p></div>
+ </div>
+ <div class="blk"><p class="nota">Em 09/02, terça de Carnaval, não tem sessão.</p></div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="como-funciona"><div class="in">
+ <div class="blk"><p class="kick">Como funciona cada sessão</p><h2 style="margin-top:14px">Toda terça, <em>ao vivo</em></h2></div>
+ <div class="g3" style="flex:1;align-content:center">
+  <div class="card blk"><span class="nump">1</span><h3>Antes</h3><p>Nas Sessões de Revisão Prática, o trabalho é em cima dos roteiros e cortes da sua operação.</p><p><span class="ph">[PREENCHER: o que enviar e até quando]</span></p></div>
+  <div class="card dest blk"><span class="nump">2</span><h3>Durante</h3><p>Montagem: o método VM, passo a passo. Revisão Prática: análise ao vivo do seu material.</p><p><span class="ph">[PREENCHER: horário]</span> <span class="ph">[PREENCHER: link da sala]</span></p></div>
+  <div class="card blk"><span class="nump">3</span><h3>Depois</h3><p>Tudo fica gravado na área de membros, para rever e treinar quem chegar na equipe.</p><p><span class="ph">[PREENCHER: prazo para a gravação ficar disponível]</span></p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="antes-depois"><div class="in">
+ <div class="blk"><p class="kick">Antes e Depois</p><h2 style="margin-top:14px">O que muda <em>em 90 dias</em></h2></div>
+ <div class="vs" style="flex:1;align-content:center">
+  <div class="card blk"><span class="dt">Dezembro · Sessão Individual 1</span><h3>Marco Zero</h3><ul class="med"><li>Print do perfil e seguidores</li><li>Média de views dos últimos 10 vídeos</li><li>Melhor vídeo</li></ul></div>
+  <div class="x blk">×</div>
+  <div class="card dest blk"><span class="dt">16/03 · Sessão 08</span><h3>Marco 90</h3><ul class="med"><li>Print do perfil e seguidores</li><li>Média de views dos últimos 10 vídeos</li><li>Melhor vídeo</li></ul></div>
+ </div>
+ <div class="blk"><p class="nota">Lado a lado em 1 página. E a Certificação Prática: 1 ciclo completo aprovado pela régua VM.</p></div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="primeiros-passos"><div class="in" style="gap:26px">
+ <div class="blk"><p class="kick">Primeiros passos</p><h2 style="margin-top:12px">O que fazer <em>agora</em></h2></div>
+ <ul class="chk">
+  <li class="blk"><span><b>Acesse a área de membros.</b> <span class="ph">[PREENCHER: link da área de membros]</span></span></li>
+  <li class="blk"><span><b>Responda o formulário de 2 minutos:</b> perfil, print do Marco Zero e 3 vídeos. <span class="ph">[PREENCHER: link do formulário]</span></span></li>
+  <li class="blk"><span><b>Cadastre até 3 acessos</b> da sua empresa. <span class="ph">[PREENCHER: como cadastrar]</span></span></li>
+  <li class="blk"><span><b>Agende a Sessão Individual 1,</b> antes do Natal. <span class="ph">[PREENCHER: link de agendamento]</span></span></li>
+  <li class="blk"><span><b>Entre no canal de suporte.</b> <span class="ph">[PREENCHER: canal]</span></span></li>
+  <li class="blk"><span><b>Bloqueie as terças</b> de 05/01 a 16/03 na agenda. <span class="ph">[PREENCHER: horário]</span></span></li>
+ </ul>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="acessos"><div class="in">
+ <div class="blk"><p class="kick">Onde acessar e suporte</p><h2 style="margin-top:14px">Tudo <em>em um lugar</em></h2></div>
+ <div class="g2" style="flex:1;align-content:center">
+  <div class="card blk"><h3>Área de membros</h3><p>Sessões gravadas, manuais e bônus.</p><p><span class="ph">[PREENCHER: link da área de membros]</span></p></div>
+  <div class="card blk"><h3>Sessões ao vivo</h3><p>Terças, de 05/01 a 16/03.</p><p><span class="ph">[PREENCHER: link da sala e horário]</span></p></div>
+  <div class="card blk"><h3>Oráculo VM Lite</h3><p>A partir de janeiro, com o Cofre de Ultravirais.</p><p><span class="ph">[PREENCHER: link de acesso]</span></p></div>
+  <div class="card dest blk"><h3>Suporte</h3><p>Dúvidas sobre acesso, datas e entregas.</p><p><span class="ph">[PREENCHER: canal, contato e horário de atendimento]</span></p></div>
+ </div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide" data-id="combinados"><div class="in">
+ <div class="blk"><p class="kick">Regras e combinados</p><h2 style="margin-top:14px">Para tudo <em>rodar bem</em></h2></div>
+ <ul class="regras" style="flex:1;align-content:center">
+  <li class="blk">As sessões são às terças, ao vivo, e ficam gravadas.</li>
+  <li class="blk">A licença é de uso interno da sua empresa, com até 3 acessos.</li>
+  <li class="blk">O Cofre de Ultravirais é para consulta dentro do Oráculo, sem download em massa.</li>
+  <li class="blk">A Sessão Individual 2 acontece entre 02/02 e 13/02.</li>
+  <li class="blk"><span class="ph">[PREENCHER: termos de uso e propriedade dos roteiros, após revisão jurídica]</span></li>
+  <li class="blk"><span class="ph">[PREENCHER: regras de remarcação, faltas e prazos de envio]</span></li>
+ </ul>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+<section class="slide fecho" data-id="fechamento"><div class="in">
+ <div class="blk"><svg class="simb" viewBox="80 90 840 900" role="img" aria-label="VM Labs"><path d="M 110 900 L 110 487 L 126 471 L 289 471 L 315.45 483.12 L 500 697.20 L 695 295 L 890 120 L 890 900 L 695 900 L 695 666.29 L 688.02 664.69 L 543.57 962.63 L 526.14 964.91 L 315.45 720.51 L 305 724.39 L 305 900 Z" fill="#0B0B0A"/><path d="M 695 295 L 890 120 L 890 295 Z" fill="#F2B441"/></svg></div>
+ <div class="blk"><h1>Conhecimento <em>Liberta</em></h1></div>
+ <div class="blk"><p class="lead" style="max-width:none">Nos vemos na terça, 05/01/2027, na Sessão 01.</p></div>
+ <div class="blk"><p class="kick">Viral Media Labs · VM Factory</p></div>
+</div><div class="rod"><span>VM Factory · Boas-vindas</span><span class="marca"><span class="pg"></span><svg class="vml-lockup" viewBox="150 150 2350 500" role="img" aria-label="VM Labs"><use href="#vml-lockup"/></svg></span></div></section>
+
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='vmf-boas-vindas-v1';
+var ROD=document.getElementById('tpl-rod').innerHTML;
+var stage=document.getElementById('stage'), main=document.getElementById('main'), list=document.getElementById('sideList');
+var EDIT_SEL='h1,h2,h3,p,li,.chip,.dt,.nm,.big,.x';
+var scale=1, undo=[], redo=[], last=null, cur=0, timer=null, thumbTimer=null, io=null, phIdx=-1;
+var editMode=true;
+
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2600)}
+function slides(){return Array.prototype.slice.call(stage.querySelectorAll('.frame>.slide'))}
+function frames(){return Array.prototype.slice.call(stage.children)}
+function cleanClone(node){
+  var c=node.cloneNode(true);
+  c.querySelectorAll('.ui').forEach(function(e){e.remove()});
+  c.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+  c.querySelectorAll('.dragging').forEach(function(e){e.classList.remove('dragging')});
+  c.removeAttribute('style');
+  return c;
+}
+function stateObj(){return {app:'vm-factory-boas-vindas',v:1,slides:slides().map(function(s){var c=cleanClone(s);return {id:s.getAttribute('data-id')||'',cls:s.className,html:c.innerHTML}})}}
+function serialize(){return JSON.stringify(stateObj())}
+function sanitize(html){
+  var t=document.createElement('template');t.innerHTML=String(html||'');
+  t.content.querySelectorAll('script,iframe,object,embed,link,meta,style').forEach(function(e){e.remove()});
+  t.content.querySelectorAll('*').forEach(function(e){
+    Array.prototype.slice.call(e.attributes).forEach(function(a){
+      var n=a.name.toLowerCase(),v=String(a.value).trim().toLowerCase();
+      if(n.indexOf('on')===0||((n==='href'||n==='src'||n==='xlink:href')&&v.indexOf('javascript:')===0))e.removeAttribute(a.name);
+    });
+  });
+  return t.content;
+}
+function makeSlide(o){
+  var s=document.createElement('section');
+  s.className=String(o.cls||'slide').replace(/[^\w\s-]/g,'');
+  if(s.className.indexOf('slide')<0)s.className='slide '+s.className;
+  s.setAttribute('data-id',String(o.id||'dobra'));
+  s.appendChild(sanitize(o.html));
+  return s;
+}
+function enhance(s){
+  s.querySelectorAll('.ui').forEach(function(e){e.remove()});
+  s.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+  if(!editMode)return;
+  s.querySelectorAll(EDIT_SEL).forEach(function(el){
+    if(el.closest('.rod'))return;
+    var p=el.parentElement&&el.parentElement.closest(EDIT_SEL);
+    if(p&&s.contains(p))return;
+    el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');
+  });
+  s.querySelectorAll('.blk').forEach(function(b){
+    var g=document.createElement('div');g.className='ui grip';g.setAttribute('contenteditable','false');
+    g.innerHTML='<span class="mv" title="Arrastar bloco">⠿</span><span class="x" title="Remover bloco">×</span>';
+    b.appendChild(g);
+  });
+}
+function layout(){
+  var w=main.clientWidth-40; scale=Math.min(1,Math.max(.3,w/1440));
+  frames().forEach(function(f){f.style.width=(1440*scale)+'px';f.style.height=(810*scale)+'px';f.firstElementChild.style.transform='scale('+scale+')'});
+}
+function titleOf(s){var h=s.querySelector('h1,h2');var t=(h?h.textContent:s.getAttribute('data-id')||'').replace(/\s+/g,' ').trim();return t||'Dobra'}
+function thumbs(){
+  list.innerHTML='';
+  slides().forEach(function(s,i){
+    var it=document.createElement('div');it.className='it'+(i===cur?' cur':'');it.draggable=true;it.dataset.i=i;
+    var m=document.createElement('div');m.className='mini';m.appendChild(cleanClone(s));
+    var lb=document.createElement('div');lb.className='lb';
+    var sp=document.createElement('span');sp.textContent=String(i+1).padStart(2,'0')+' · '+titleOf(s);
+    var up=document.createElement('button');up.textContent='↑';up.title='Subir dobra';
+    var dn=document.createElement('button');dn.textContent='↓';dn.title='Descer dobra';
+    up.onclick=function(e){e.stopPropagation();move(i,i-1)};dn.onclick=function(e){e.stopPropagation();move(i,i+1)};
+    lb.appendChild(sp);lb.appendChild(up);lb.appendChild(dn);it.appendChild(m);it.appendChild(lb);
+    it.onclick=function(){go(i)};
+    it.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'});
+    it.addEventListener('dragover',function(e){e.preventDefault();it.classList.add('over')});
+    it.addEventListener('dragleave',function(){it.classList.remove('over')});
+    it.addEventListener('drop',function(e){e.preventDefault();it.classList.remove('over');var from=parseInt(e.dataTransfer.getData('text/plain'),10);if(!isNaN(from))move(from,i)});
+    list.appendChild(it);
+  });
+}
+function updateThumb(i){var it=list.children[i],s=slides()[i];if(!it||!s)return;var m=it.querySelector('.mini');m.innerHTML='';m.appendChild(cleanClone(s));it.querySelector('.lb span').textContent=String(i+1).padStart(2,'0')+' · '+titleOf(s)}
+function setCur(i){cur=Math.max(0,Math.min(i,slides().length-1));frames().forEach(function(f,k){f.classList.toggle('cur',k===cur&&editMode)});Array.prototype.forEach.call(list.children,function(it,k){it.classList.toggle('cur',k===cur)})}
+var lockUntil=0;
+function go(i){setCur(i);lockUntil=Date.now()+1000;var f=frames()[cur];if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
+function observe(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){var best=null;es.forEach(function(e){if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e});if(Date.now()<lockUntil)return;if(best&&best.intersectionRatio>.55)setCur(frames().indexOf(best.target))},{root:main,threshold:[.55,.8]});
+  frames().forEach(function(f){io.observe(f)});
+}
+function build(o){
+  stage.innerHTML='';
+  (o.slides||[]).forEach(function(x){var f=document.createElement('div');f.className='frame';var s=makeSlide(x);f.appendChild(s);stage.appendChild(f);enhance(s)});
+  layout();setCur(Math.min(cur,slides().length-1));thumbs();observe();countPend();
+}
+function persist(s){try{localStorage.setItem(KEY,s);var d=new Date();$('status').textContent='Salvo no navegador às '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){$('status').textContent='Não foi possível salvar no navegador'}}
+function commit(){
+  clearTimeout(timer);timer=null;
+  var s=serialize(); if(s===last)return;
+  if(last!==null){undo.push(last);if(undo.length>100)undo.shift()}
+  redo=[];last=s;persist(s);countPend();
+}
+function restoreState(s){last=s;build(JSON.parse(s));persist(s)}
+function doUndo(){commit();if(!undo.length){toast('Nada para desfazer');return}redo.push(last);restoreState(undo.pop());toast('Desfeito')}
+function doRedo(){if(!redo.length){toast('Nada para refazer');return}undo.push(last);restoreState(redo.pop());toast('Refeito')}
+function structural(fn){commit();fn();commit();thumbs();observe()}
+function move(from,to){
+  var fs=frames();if(to<0||to>=fs.length||from===to)return;
+  structural(function(){var f=fs[from];stage.removeChild(f);var ref=stage.children[to]||null;stage.insertBefore(f,ref);setCur(to)});
+  toast('Dobra movida para a posição '+(to+1));
+}
+function insertAt(i,o){var f=document.createElement('div');f.className='frame';var s=makeSlide(o);f.appendChild(s);stage.insertBefore(f,stage.children[i]||null);enhance(s);layout();setCur(i)}
+var BLANK='<div class="in"><div class="blk"><p class="kick">Nova dobra</p><h2 style="margin-top:14px">Título da <em>nova dobra</em></h2></div><div class="card blk" style="max-width:900px"><p>Escreva aqui o texto desta dobra.</p></div></div>';
+function addSlide(){structural(function(){insertAt(cur+1,{id:'nova-'+Date.now().toString(36),cls:'slide',html:BLANK+ROD})});go(cur);toast('Dobra adicionada')}
+function dupSlide(){var s=slides()[cur];if(!s)return;var c=cleanClone(s);structural(function(){insertAt(cur+1,{id:(s.getAttribute('data-id')||'dobra')+'-copia',cls:s.className,html:c.innerHTML})});go(cur);toast('Dobra duplicada')}
+function delSlide(){if(slides().length<2){toast('Precisa ficar pelo menos 1 dobra');return}if(!confirm('Remover a dobra '+(cur+1)+'? Dá para desfazer depois.'))return;structural(function(){stage.removeChild(frames()[cur]);layout();setCur(Math.min(cur,slides().length-1))});toast('Dobra removida. Use Desfazer se precisar.')}
+function addText(){var s=slides()[cur];if(!s)return;structural(function(){var d=document.createElement('div');d.className='blk free';d.innerHTML='<p>Novo texto</p>';s.appendChild(d);enhance(s)});toast('Bloco de texto adicionado na dobra '+(cur+1)+'. Arraste pelo ⠿')}
+function countPend(){var n=stage.querySelectorAll('.ph').length;var b=$('pend');b.textContent='Pendências: '+n;b.style.display=n?'':'none'}
+function nextPend(){var ps=stage.querySelectorAll('.ph');if(!ps.length){toast('Nenhum [PREENCHER] pendente');return}phIdx=(phIdx+1)%ps.length;var p=ps[phIdx];p.scrollIntoView({behavior:'smooth',block:'center'});var ed=p.closest('[contenteditable]');if(ed){ed.focus();var r=document.createRange();r.selectNodeContents(p);var sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}
+function phCheck(root){(root.closest('.slide')||root).querySelectorAll('.ph').forEach(function(p){if(p.textContent.indexOf('PREENCHER')<0)p.classList.remove('ph')})}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function stamp(){var d=new Date();function z(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())}
+function exportJSON(){commit();var o=stateObj();o.savedAt=new Date().toISOString();download('vm-factory-boas-vindas-'+stamp()+'.json',JSON.stringify(o,null,1),'application/json');toast('Arquivo .json baixado')}
+function importJSON(file){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.slides)||!o.slides.length)throw new Error('formato');commit();undo.push(last);var s=JSON.stringify({app:'vm-factory-boas-vindas',v:1,slides:o.slides});cur=0;build(JSON.parse(s));last=serialize();persist(last);toast('Versão importada: '+o.slides.length+' dobras')}catch(e){alert('Não consegui ler esse arquivo. Use um .json exportado por este editor.')}};r.readAsText(file)}
+function printPDF(){commit();if(document.activeElement)document.activeElement.blur();var was=editMode;if(was)setMode(false,true);setTimeout(function(){window.print();if(was)setMode(true,true)},150)}
+function setMode(on,silent){editMode=on;document.body.classList.toggle('edit',on);document.body.classList.toggle('view',!on);slides().forEach(enhance);$('bMode').textContent=on?'Visualizar':'Editar';layout();setCur(cur);if(!silent)toast(on?'Modo edição':'Modo visualização')}
+function restoreOriginal(){if(!confirm('Restaurar o original? Suas edições somem da tela, mas dá para Desfazer.'))return;commit();undo.push(last);cur=0;restoreState(ORIGINAL);toast('Original restaurado')}
+
+/* arrastar blocos dentro da dobra */
+stage.addEventListener('pointerdown',function(e){
+  var g=e.target.closest('.ui.grip span');if(!g)return;var b=g.closest('.blk');if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  if(g.classList.contains('x')){var s=b.closest('.slide');structural(function(){b.remove()});setCur(slides().indexOf(s));toast('Bloco removido. Use Desfazer se precisar.');return}
+  commit();
+  var sx=e.clientX,sy=e.clientY,ox=parseFloat(b.dataset.x||0),oy=parseFloat(b.dataset.y||0);
+  b.classList.add('dragging');g.setPointerCapture(e.pointerId);
+  function mv(ev){var x=Math.round(ox+(ev.clientX-sx)/scale),y=Math.round(oy+(ev.clientY-sy)/scale);b.dataset.x=x;b.dataset.y=y;b.style.translate=x+'px '+y+'px'}
+  function up(){g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);b.classList.remove('dragging');commit();var i=slides().indexOf(b.closest('.slide'));updateThumb(i)}
+  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+});
+stage.addEventListener('input',function(e){phCheck(e.target);clearTimeout(timer);timer=setTimeout(commit,600);var i=slides().indexOf(e.target.closest('.slide'));clearTimeout(thumbTimer);thumbTimer=setTimeout(function(){updateThumb(i)},900)});
+stage.addEventListener('focusout',function(){if(timer)commit()});
+stage.addEventListener('focusin',function(e){var s=e.target.closest('.slide');if(s)setCur(slides().indexOf(s))});
+stage.addEventListener('paste',function(e){if(!e.target.closest('[contenteditable]'))return;e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+stage.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&e.target.closest('[contenteditable]')&&!e.target.closest('li')){e.preventDefault();document.execCommand('insertLineBreak')}});
+document.addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey,inEd=document.activeElement&&document.activeElement.isContentEditable;
+  if(mod&&k==='s'){e.preventDefault();commit();toast('Salvo no navegador')}
+  else if(mod&&k==='p'){e.preventDefault();printPDF()}
+  else if(mod&&k==='z'&&!inEd){e.preventDefault();e.shiftKey?doRedo():doUndo()}
+});
+window.addEventListener('resize',layout);
+window.addEventListener('beforeprint',function(){if(document.activeElement)document.activeElement.blur()});
+
+/* barra */
+$('bUndo').onclick=doUndo;$('bRedo').onclick=doRedo;$('bAdd').onclick=addSlide;$('bDup').onclick=dupSlide;$('bDel').onclick=delSlide;$('bText').onclick=addText;
+$('bUp').onclick=function(){move(cur,cur-1)};$('bDown').onclick=function(){move(cur,cur+1)};
+$('bSave').onclick=exportJSON;$('fImport').onchange=function(){if(this.files[0])importJSON(this.files[0]);this.value=''};
+$('bPrint').onclick=function(){toast('Na janela de impressão, escolha Salvar como PDF (Chrome ou Edge)');setTimeout(printPDF,700)};$('bReset').onclick=restoreOriginal;$('pend').onclick=nextPend;
+$('bMode').onclick=function(){setMode(!editMode)};
+
+/* início */
+var ORIGINAL=(function(){var o={app:'vm-factory-boas-vindas',v:1,slides:[]};Array.prototype.forEach.call(document.querySelectorAll('#orig>.slide'),function(s){o.slides.push({id:s.getAttribute('data-id'),cls:s.className,html:s.innerHTML})});$('orig').remove();return JSON.stringify(o)})();
+window.VMF={serialize:serialize,KEY:KEY,commit:commit,undo:doUndo,move:move};
+document.body.classList.add('edit');
+var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+var startView=/[?&]visualizar\b/.test(location.search);
+if(startView){editMode=false;document.body.classList.remove('edit');document.body.classList.add('view');$('bMode').textContent='Editar'}
+if(saved){try{var so=JSON.parse(saved);if(!so.slides||!so.slides.length)throw 0;build(so);toast('Versão salva neste navegador carregada')}catch(e){build(JSON.parse(ORIGINAL))}}else build(JSON.parse(ORIGINAL));
+last=serialize();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();thumbs()});
+})();
+
+</script>
+</body>
+</html>
